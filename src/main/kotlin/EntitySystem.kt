@@ -1,6 +1,5 @@
 package org.example
 
-import org.lwjgl.BufferUtils
 import java.lang.foreign.Arena
 import java.lang.foreign.MemoryLayout
 import java.lang.foreign.MemorySegment
@@ -15,7 +14,7 @@ class EntitySystem(private val arena: Arena, val componentType: Component) {
     var componentsLayout = MemoryLayout.sequenceLayout(entities.size.toLong(), baseLayout)
         private set
     var componentsList: List<MemorySegment> = emptyList()
-    var componentsByteBuffer: ByteBuffer = BufferUtils.createByteBuffer(1)
+    var componentsByteBuffer: ByteBuffer = Arena.ofAuto().allocate(1).asByteBuffer()
     var components = arena.allocate(componentsLayout)
         private set(value) {
             field = value
@@ -78,7 +77,6 @@ class EntitySystem(private val arena: Arena, val componentType: Component) {
 //        extractionLock.withLock {
             componentsExtracted.copyFrom(components)
             frame.put(componentType, componentsExtracted)
-            frame.put(componentType, componentsByteBuffer) // TODO: Copy data!
 //        }
     }
 

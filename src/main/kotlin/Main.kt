@@ -1,5 +1,9 @@
 package org.example
 
+import club.doki7.ffm.ptr.BytePtr
+import club.doki7.glfw.GLFW
+import club.doki7.glfw.GLFWLoader
+import club.doki7.glfw.handle.GLFWwindow
 import kotlinx.coroutines.runBlocking
 import org.apache.logging.log4j.Level
 import org.apache.logging.log4j.LogManager
@@ -17,15 +21,12 @@ import javax.swing.JFrame
 import javax.swing.SwingUtilities
 import javax.swing.WindowConstants
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
-import kotlin.math.max
-import kotlin.math.min
 import kotlin.random.Random
 
 
 val dimension = Dimension(1280, 1024)
 @OptIn(ExperimentalAtomicApi::class)
 fun main() = runBlocking {
-
     Configurator.setAllLevels(LogManager.getRootLogger().name, Level.INFO)
 
     val world = World().apply {
